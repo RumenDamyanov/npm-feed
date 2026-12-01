@@ -102,5 +102,7 @@ Thumbs.db
 tmp/
 temp/
 
-# Keep .ai folder for development instructions
+# Private notes and the wiki source
 .ai/
+.cursor/
+/wiki/

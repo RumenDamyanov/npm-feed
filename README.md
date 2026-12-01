@@ -1,6 +1,6 @@
 # @rumenx/feed
 
-[![CI](https://github.com/RumenDamyanov/npm-feed/actions/workflows/ci.yml/badge.svg)](https://github.com/RumenDamyanov/npm-feed/actions)
+[![CI](https://github.com/RumenDamyanov/npm-feed/actions/workflows/ci.yml/badge.svg)](https://github.com/RumenDamyanov/npm-feed/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/RumenDamyanov/npm-feed/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/RumenDamyanov/npm-feed/actions/workflows/github-code-scanning/codeql)
 [![Dependabot](https://github.com/RumenDamyanov/npm-feed/actions/workflows/dependabot/dependabot-updates/badge.svg)](https://github.com/RumenDamyanov/npm-feed/actions/workflows/dependabot/dependabot-updates)
 [![codecov](https://codecov.io/gh/RumenDamyanov/npm-feed/branch/master/graph/badge.svg)](https://codecov.io/gh/RumenDamyanov/npm-feed)
@@ -18,7 +18,7 @@ This package is part of a comprehensive feed generation suite created by the sam
 - 🐹 **Go**: [RumenDamyanov/go-feed](https://github.com/RumenDamyanov/go-feed) - Go module
 - 🟨 **Node.js**: This package - NPM package for JavaScript/TypeScript
 
-All implementations share the same core philosophy and feature set with language-specific optimizations.
+The three packages cover the same job. Each one documents its own methods.
 
 ## ✨ Features
 
@@ -103,19 +103,18 @@ console.log(atomXml);
 
 ```typescript
 import express from 'express';
-import { FeedFactory } from '@rumenx/feed';
+import { Feed } from '@rumenx/feed';
 
 const app = express();
 
-app.get('/feed.xml', (req, res) => {
-  const feed = FeedFactory.createForExpress({
+app.get('/feed.xml', (_req, res) => {
+  const feed = new Feed({
     baseUrl: 'https://example.com',
     validate: true,
   });
 
   feed.setTitle('My Blog').setDescription('Latest blog posts').setLink('https://example.com');
 
-  // Add your content
   feed.addItem({
     title: 'Hello World',
     description: 'My first post',
@@ -123,10 +122,8 @@ app.get('/feed.xml', (req, res) => {
     pubdate: new Date(),
   });
 
-  // Render and send response
-  const xml = feed.render('rss');
-  res.set('Content-Type', 'application/xml');
-  res.send(xml);
+  res.set('Content-Type', 'application/rss+xml');
+  res.send(feed.toXML('rss'));
 });
 
 app.listen(3000);
@@ -137,16 +134,15 @@ app.listen(3000);
 ```typescript
 // pages/api/feed.xml.ts
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { FeedFactory } from '@rumenx/feed';
+import { Feed } from '@rumenx/feed';
 
-export default function handler(req: NextApiRequest, res: NextApiResponse) {
-  const feed = FeedFactory.createForNextjs({
+export default function handler(_req: NextApiRequest, res: NextApiResponse) {
+  const feed = new Feed({
     baseUrl: 'https://yoursite.com',
   });
 
   feed.setTitle('My Next.js Blog').setDescription('Latest posts').setLink('https://yoursite.com');
 
-  // Add your posts
   feed.addItem({
     title: 'Next.js is Awesome',
     description: 'Why I love Next.js',
@@ -154,7 +150,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
     pubdate: new Date(),
   });
 
-  res.setHeader('Content-Type', 'application/xml');
+  res.setHeader('Content-Type', 'application/rss+xml');
   res.status(200).send(feed.toXML('rss'));
 }
 ```
@@ -361,6 +357,28 @@ const item: FeedItemData = {
 
 - **Node.js**: 22.23.4+, 24.22.1+, or 26.12.1+
 - **TypeScript**: >= 4.5.0 (for TypeScript projects)
+
+Guides for RSS, Atom, and framework routes live in the [wiki](https://github.com/RumenDamyanov/npm-feed/wiki).
+
+## 🔗 Recommended projects
+
+- 🗺️ [@rumenx/sitemap](https://github.com/RumenDamyanov/npm-sitemap) — XML and text sitemaps
+- 🔍 [@rumenx/seo](https://github.com/RumenDamyanov/npm-seo) — Meta tags and structured data
+- 🤖 [@rumenx/chatbot](https://github.com/RumenDamyanov/npm-chatbot) — AI chat completions
+- 🐘 [php-feed](https://github.com/RumenDamyanov/php-feed) — The PHP package
+
+## 🧪 Development
+
+```bash
+npm ci
+npm test
+npm run test:coverage
+npm run lint:check
+npm run typecheck
+npm run quality
+```
+
+`npm run quality` runs the lint check, Prettier check, type check, and coverage.
 
 ## 🤝 Contributing
 

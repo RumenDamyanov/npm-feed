@@ -70,7 +70,8 @@
     "prepare": "npm run build",
     "prepublishOnly": "npm run lint:check && npm run format:check && npm run typecheck && npm run test:ci && npm run build",
     "check": "npm run lint:check && npm run format:check && npm run typecheck && npm run test:coverage",
-    "ci": "npm run check && npm run build"
+    "ci": "npm run check && npm run build",
+    "quality": "npm run lint:check && npm run format:check && npm run typecheck && npm run test:coverage"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
