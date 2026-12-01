@@ -1,10 +1,11 @@
 {
   "name": "@rumenx/feed",
   "version": "1.1.1",
-  "description": "A comprehensive TypeScript package for generating RSS and Atom feeds in Node.js applications with full caching support and customizable views",
+  "description": "A TypeScript package for generating RSS, Atom, and JSON Feed 1.1 documents in Node.js",
   "keywords": [
     "rss",
     "atom",
+    "jsonfeed",
     "feed",
     "npm-package",
     "node-js",

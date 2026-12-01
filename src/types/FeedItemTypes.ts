@@ -20,6 +20,24 @@ export interface FeedItemData {
   pubdate?: Date | string;
   /** Unique identifier for the item */
   guid?: string;
+  /** Explicit HTML body for JSON Feed content_html */
+  contentHtml?: string;
+  /** Plain-text body for JSON Feed content_text */
+  contentText?: string;
+  /** Short plain-text summary */
+  summary?: string;
+  /** URL of the subject of a linkblog item */
+  externalUrl?: string;
+  /** Banner image URL */
+  bannerImage?: string;
+  /** Modification date */
+  dateModified?: Date | string;
+  /** Item language */
+  language?: string;
+  /** Additional enclosures */
+  enclosures?: EnclosureData[];
+  /** JSON Feed extension objects. Keys must start with an underscore. */
+  extensions?: Record<string, unknown>;
   /** Item category/categories */
   category?: string | string[];
   /** Media enclosure */
@@ -48,6 +66,10 @@ export interface EnclosureData {
   type: string;
   /** Size in bytes */
   length?: number;
+  /** Attachment title */
+  title?: string;
+  /** Playback duration in seconds */
+  duration?: number;
 }
 
 /**

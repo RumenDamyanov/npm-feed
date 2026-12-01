@@ -25,7 +25,7 @@ The three packages cover the same job. Each one documents its own methods.
 - 🎯 **Full TypeScript Support** - Complete type safety and IntelliSense
 - 🏗️ **Modern Architecture** - ESM/CJS dual package with tree-shaking support
 - 🚀 **Framework Agnostic** - Works with Express, Next.js, Fastify, or any Node.js project
-- 📡 **Multiple Formats** - RSS 2.0 and Atom 1.0 support
+- 📡 **Multiple Formats** - RSS 2.0, Atom 1.0, and JSON Feed 1.1
 - ⚡ **High Performance** - Optimized for large feeds with efficient memory usage
 - 🔍 **Advanced Validation** - Built-in URL validation and data sanitization
 - 📊 **Rich Media Support** - Images, videos, translations, and Google News
@@ -93,7 +93,14 @@ console.log(rssXml);
 // Generate Atom feed
 const atomXml = feed.toXML('atom');
 console.log(atomXml);
+
+// Generate JSON Feed 1.1
+feed.setFeedUrl('https://example.com/feed.json');
+const jsonFeed = feed.toJSONFeed();
+console.log(jsonFeed);
 ```
+
+`toJSONFeed()` follows [JSON Feed 1.1](https://www.jsonfeed.org/version/1.1/). Serve it as `application/feed+json`. `setFeedUrl()` sets `feed_url`. The feed link becomes `home_page_url`. An item id is `guid`, or `link` when `guid` is omitted. HTML in `description` is `content_html`. Plain text is `content_text`. Set `contentText` when an item needs both. Set `contentHtml` when the HTML body is separate from the description.
 
 ## 📚 Advanced Usage
 

@@ -3,10 +3,11 @@
  */
 
 import type { FeedConfig, FeedStats, ValidationError, FeedFormat } from '../types/FeedTypes';
-import type { FeedItemData } from '../types/FeedItemTypes';
+import type { FeedItemData, ImageData } from '../types/FeedItemTypes';
 import type { FeedAdapters } from '../types/AdapterTypes';
 import { validateFeedItem } from '../utils/Validator';
 import { getCurrentDate, formatRssDate, formatAtomDate } from '../utils/DateHelper';
+import { buildJsonFeed, type JsonFeedHub, type JsonFeedInput } from './JsonFeed';
 import { escapeXml, formatXml } from '../utils/XmlHelper';
 
 /**
@@ -68,6 +69,14 @@ export class Feed {
   private generator: string = '@rumenx/feed';
   private docs: string = 'https://www.rssboard.org/rss-specification';
   private lastBuildDate: string = getCurrentDate();
+  private feedUrl = '';
+  private favicon = '';
+  private userComment = '';
+  private nextUrl = '';
+  private expired: boolean | undefined;
+  private hubs: JsonFeedHub[] = [];
+  private extensions: Record<string, unknown> = {};
+  private image: ImageData | undefined;
 
   constructor(config: FeedConfig = {}, adapters: FeedAdapters = {}) {
     this.config = {
@@ -326,6 +335,118 @@ export class Feed {
     return (
       this.items.length > this.config.maxItems || this.estimateSize() > this.config.maxFileSize
     );
+  }
+
+  /**
+   * Set the feed image used as the JSON Feed icon.
+   */
+  setImage(image: ImageData): this {
+    this.image = { ...image };
+    return this;
+  }
+
+  /**
+   * Set the JSON Feed feed_url.
+   */
+  setFeedUrl(feedUrl: string): this {
+    this.feedUrl = feedUrl.trim();
+    return this;
+  }
+
+  /**
+   * The JSON Feed feed_url, when one was set.
+   */
+  getFeedUrl(): string {
+    return this.feedUrl;
+  }
+
+  /**
+   * Set the JSON Feed favicon URL.
+   */
+  setFavicon(favicon: string): this {
+    this.favicon = favicon.trim();
+    return this;
+  }
+
+  /**
+   * Text for people reading the raw JSON Feed. Readers ignore it.
+   */
+  setUserComment(comment: string): this {
+    this.userComment = comment;
+    return this;
+  }
+
+  /**
+   * Set the JSON Feed next_url used for pagination.
+   */
+  setNextUrl(nextUrl: string): this {
+    this.nextUrl = nextUrl.trim();
+    return this;
+  }
+
+  /**
+   * Set whether the JSON Feed will receive more items.
+   */
+  setExpired(expired: boolean): this {
+    this.expired = expired;
+    return this;
+  }
+
+  /**
+   * Set JSON Feed hubs. Each hub needs a type and a URL.
+   */
+  setHubs(hubs: JsonFeedHub[]): this {
+    this.hubs = hubs.map(hub => ({ ...hub }));
+    return this;
+  }
+
+  /**
+   * Add a JSON Feed extension. The name must start with an underscore and a letter.
+   */
+  addExtension(name: string, value: unknown): this {
+    this.extensions[name] = value;
+    return this;
+  }
+
+  /**
+   * Render the feed as JSON Feed 1.1.
+   */
+  toJSONFeed(): string {
+    const input: JsonFeedInput = {
+      title: this.title,
+      description: this.description,
+      link: this.link,
+      hubs: this.hubs,
+      extensions: this.extensions,
+      items: this.items.map(item => item.data),
+      pretty: this.config.prettyPrint,
+    };
+    if (this.feedUrl) {
+      input.feedUrl = this.feedUrl;
+    }
+    if (this.language) {
+      input.language = this.language;
+    }
+    if (this.image?.url) {
+      input.icon = this.image.url;
+    }
+    if (this.favicon) {
+      input.favicon = this.favicon;
+    }
+    if (this.userComment) {
+      input.userComment = this.userComment;
+    }
+    if (this.nextUrl) {
+      input.nextUrl = this.nextUrl;
+    }
+    if (typeof this.expired === 'boolean') {
+      input.expired = this.expired;
+    }
+    if (this.managingEditor) {
+      input.author = this.managingEditor;
+    }
+
+    return buildJsonFeed(input);
   }
 
   /**

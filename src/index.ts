@@ -1,9 +1,11 @@
 /**
- * @rumenx/feed - RSS and Atom feed generator
+ * @rumenx/feed - RSS, Atom, and JSON Feed generator
  */
 
 // Core classes
 export { Feed, FeedItem } from './core/Feed';
+export { JSON_FEED_VERSION, JSON_FEED_MIME_TYPE } from './core/JsonFeed';
+export type { JsonFeedHub } from './core/JsonFeed';
 
 // Types
 export type {
