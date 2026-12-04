@@ -17,8 +17,9 @@ This package is part of a comprehensive feed generation suite created by the sam
 - 🐘 **PHP**: [RumenDamyanov/php-feed](https://github.com/RumenDamyanov/php-feed) - Composer package
 - 🐹 **Go**: [RumenDamyanov/go-feed](https://github.com/RumenDamyanov/go-feed) - Go module
 - 🟨 **Node.js**: This package - NPM package for JavaScript/TypeScript
+- 🦀 **Rust**: [RumenDamyanov/rust-feed](https://github.com/RumenDamyanov/rust-feed) - Rust crate
 
-The three packages cover the same job. Each one documents its own methods.
+Each package documents its own methods.
 
 ## ✨ Features
 
