@@ -410,7 +410,7 @@ If you find this package helpful, please consider:
 - ⭐ Starring this repository
 - 🐛 Reporting bugs and suggesting improvements
 - 💻 Contributing code or documentation
-- 💖 [Sponsoring the project](https://github.com/sponsors/RumenDamyanov)
+- 💖 [Donating on Liberapay](https://liberapay.com/RumenX/donate)
 
 ---
 
